@@ -1,0 +1,625 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Presentasi Laporan Keuangan GAC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: deck slide horizontal (scroll-snap), bilah atas + bilah kontrol bawah; tiap slide bisa digulir vertikal bila isinya panjang. */
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --fg:#141d27; --muted:#586473; --line:#dce1e8;
+  --accent:#0b5c9e; --accent-soft:#e3eef8; --accent-fg:#ffffff; --ink:#0d2a45; --ink-fg:#f2f6fa;
+  --good:#17703f; --good-soft:#e2f3ea; --warn:#9a5600; --warn-soft:#fbefd9; --bad:#a8231b; --bad-soft:#fbe6e4;
+  --font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1117; --surface:#151b22; --fg:#e5e9ee; --muted:#9aa6b3; --line:#27303a;
+    --accent:#6db0ea; --accent-soft:#14283a; --accent-fg:#0c1117; --ink:#0a1c2e; --ink-fg:#e8f0f8;
+    --good:#5fcb92; --good-soft:#12291e; --warn:#e9a64d; --warn-soft:#2e2312; --bad:#f28d85; --bad-soft:#321a18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1117; --surface:#151b22; --fg:#e5e9ee; --muted:#9aa6b3; --line:#27303a;
+  --accent:#6db0ea; --accent-soft:#14283a; --accent-fg:#0c1117; --ink:#0a1c2e; --ink-fg:#e8f0f8;
+  --good:#5fcb92; --good-soft:#12291e; --warn:#e9a64d; --warn-soft:#2e2312; --bad:#f28d85; --bad-soft:#321a18;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;display:flex;flex-direction:column;overflow:hidden}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{flex:none;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:10px 14px;justify-content:space-between;padding-block:8px}
+.brand{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand span{color:var(--muted);font-weight:400}
+.tools{display:flex;gap:8px;align-items:center;flex:none}
+select,button{font:inherit;font-size:13px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 10px}
+select{max-width:200px}
+button{cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding-block:22px 28px}
+.si{max-width:1040px;margin:0 auto}
+.sec{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 4px}
+h2{font-size:clamp(1.3rem,3.2vw,1.8rem);line-height:1.2;margin:0 0 6px;font-weight:600;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 16px;max-width:75ch}
+h3{font-size:1rem;margin:18px 0 8px;font-weight:600}
+.foot{flex:none;background:var(--surface);border-top:1px solid var(--line)}
+.foot .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+.count{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th,table.t td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+table.t .n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t tr.total td{font-weight:600;border-top:2px solid var(--fg);border-bottom:0}
+table.t tr.sub td{background:var(--accent-soft);font-weight:500}
+table.t .ref,.ref{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+table.t caption{caption-side:top;text-align:left;font-weight:600;padding:10px 10px 4px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:var(--good-soft);color:var(--good)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+code{font-family:var(--mono);font-size:.9em}
+.calc{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:pre}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.card h4{margin:0 0 4px;font-size:14.5px;font-weight:600}
+.card p{margin:4px 0 0;font-size:13.5px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.card .gap{color:var(--warn)}
+.find{padding:12px 16px;border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 6px 6px 0;margin:0 0 10px}
+.find.info{border-left-color:var(--accent);background:var(--accent-soft)}
+.find h4{margin:0 0 3px;font-size:14px;font-weight:600}.find p{margin:4px 0 0;font-size:13.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi b{display:block;font-family:var(--mono);font-size:1.05rem;font-weight:500;overflow-wrap:anywhere}
+.kpi em{font-style:normal;font-size:11.5px;color:var(--muted)}
+/* slide judul */
+.cover{background:var(--ink);color:var(--ink-fg);display:flex;align-items:center}
+.cover .si{width:100%}
+.cover .sec{color:#8cc3f0}
+.cover h1{font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.1;margin:6px 0 12px;font-weight:600;text-wrap:balance;max-width:16ch}
+.cover p{margin:0 0 6px;max-width:60ch;color:#c4d3e2}
+.cover .meta{font-family:var(--mono);font-size:12.5px;margin-top:22px;color:#9fb6cc}
+/* alur */
+.flow{display:flex;flex-wrap:wrap;gap:6px 0;align-items:stretch;margin:6px 0 4px}
+.flow div{background:var(--surface);border:1px solid var(--line);padding:8px 12px;font-size:13px;font-weight:500;position:relative;margin-right:18px;border-radius:4px}
+.flow div::after{content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.flow div:last-child{margin-right:0}.flow div:last-child::after{content:none}
+/* laporan */
+.stmt .head{padding:12px 18px 10px;border-bottom:1px solid var(--line);text-align:center}
+.stmt .head b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.stmt .head strong{display:block;font-size:1rem;font-weight:600}
+.stmt .head span{color:var(--muted);font-size:12.5px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:6px 18px;align-items:baseline}
+.r .l{min-width:0}.r .ref{display:block;margin-top:0}
+.r .a{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.r.h{padding-top:12px;padding-bottom:3px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.r.in .l{padding-left:16px}
+.r.sub{border-top:1px solid var(--line);font-weight:600}
+.r.tot{border-top:2px solid var(--fg);border-bottom:3px double var(--fg);font-weight:600;background:var(--accent-soft)}
+@media (max-width:560px){.r{padding-inline:12px}.brand span{display:none}select{max-width:130px}}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.prog i{transition:none}}
+
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.tb{flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px;font-weight:500;color:var(--muted)}
+.tb.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tp{display:none}.tp.on{display:block}
+.card.big p{font-size:1.05rem;margin:0}
+.rel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px}
+.rb{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;font-weight:600;font-size:14px}
+.rb.hl{background:var(--accent-soft);border-color:var(--accent)}
+.rb.wide{flex:1;text-align:center;font-weight:500}
+.rl{font-size:12px;color:var(--muted);text-align:center;line-height:1.3}.rl b{font-family:var(--mono);color:var(--fg);font-weight:500}
+.rl::after{content:" →";font-size:16px;color:var(--accent)}
+.bar-row{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bar-row .bt{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar-row .bt i{display:block;height:100%;background:var(--accent)}
+.bar-row .bv{font-family:var(--mono);font-size:12px;text-align:right}
+@media (max-width:560px){.bar-row{grid-template-columns:96px minmax(0,1fr) 48px}}
+ol.st{margin:6px 0 0;padding-left:20px;font-size:13.5px}ol.st li{margin:3px 0}
+</style>
+
+<div class="bar"><div class="in pad">
+  <div class="brand">Laporan Keuangan Perusahaan Jasa <span>· GAC</span></div>
+  <div class="tools">
+    <select id="jump" aria-label="Loncat ke slide"></select>
+    <button id="theme" type="button">Tema</button>
+  </div>
+</div></div>
+<div class="deck" id="deck" tabindex="0" aria-label="Slide presentasi"></div>
+<div class="foot"><div class="prog"><i id="prog"></i></div>
+  <div class="in pad">
+    <button id="prev" type="button">← Sebelumnya</button>
+    <span class="count" id="count">1 / 1</span>
+    <button id="next" type="button">Berikutnya →</button>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA (sheet jawaban BB & soal) ===================== */
+const A = {
+  kas:{nama:'Kas',no:'101',side:'D',ns:81150000,nssp:81150000,ref:'S38'},
+  piu:{nama:'Piutang Usaha',no:'102',side:'D',ns:10000000,nssp:10000000,ref:'S39'},
+  sew:{nama:'Sewa Dibayar Dimuka',no:'105',side:'D',ns:4500000,nssp:4250000,ref:'S40'},
+  per:{nama:'Peralatan Kantor',no:'107',side:'D',ns:10000000,nssp:10000000,ref:'S41'},
+  aku:{nama:'Akumulasi Penyusutan Peralatan',no:'–',side:'K',ns:0,nssp:166667,ref:'T51'},
+  utb:{nama:'Utang Bank',no:'203',side:'K',ns:47500000,nssp:47500000,ref:'T42'},
+  mod:{nama:'Modal',no:'301',side:'K',ns:15000000,nssp:15000000,ref:'T43'},
+  pen:{nama:'Pendapatan Jasa',no:'404',side:'K',ns:45000000,nssp:45000000,ref:'T44'},
+  gaj:{nama:'Beban Gaji',no:'601',side:'D',ns:1500000,nssp:1500000,ref:'S45'},
+  air:{nama:'Beban Air',no:'603',side:'D',ns:100000,nssp:100000,ref:'S46'},
+  lis:{nama:'Beban Listrik',no:'604',side:'D',ns:150000,nssp:150000,ref:'S47'},
+  tel:{nama:'Beban Telepon',no:'608',side:'D',ns:100000,nssp:100000,ref:'S48'},
+  bsw:{nama:'Beban Sewa',no:'–',side:'D',ns:0,nssp:250000,ref:'S49'},
+  bpy:{nama:'Beban Penyusutan Peralatan',no:'–',side:'D',ns:0,nssp:166667,ref:'S50'}
+};
+const AJPL = [{k:'bsw',d:250000},{k:'sew',c:250000},{k:'bpy',d:166667},{k:'aku',c:166667}];
+const TX = [
+ ['1','1 Jan 2017','Tn. Chandra memulai usaha jasa hukum dengan setoran modal tunai Rp5.000.000 dan peralatan kantor Rp10.000.000.'],
+ ['2','1 Jan 2017','Membayar sewa gedung untuk 1,5 tahun sebesar Rp4.500.000 secara tunai.'],
+ ['3','3 Jan 2017','Memberi jasa hukum kepada PT Karya Amanah Rp10.000.000; pembayaran diterima bulan berikutnya.'],
+ ['4','7 Jan 2017','Menerima uang tunai Rp5.000.000 dari klien atas jasa hukum yang telah diberikan.'],
+ ['5','9 Jan 2017','Meminjam uang ke bank Rp50.000.000.'],
+ ['6','14 Jan 2017','Jasa hukum kepada PT Karya Sejati Rp20.000.000: 60% tunai, 40% dibayar 20 Januari 2017.'],
+ ['7','18 Jan 2017','Membayar gaji karyawan bagian administrasi Rp1.500.000 tunai.'],
+ ['8','20 Jan 2017','Menerima pembayaran piutang PT Karya Sejati Rp8.000.000.'],
+ ['9','23 Jan 2017','Membayar sebagian pokok pinjaman bank Rp2.500.000 tunai.'],
+ ['10','25 Jan 2017','Jasa hukum kepada Bapak Ahmad, dibayar tunai Rp5.000.000.'],
+ ['11','30 Jan 2017','Membayar biaya telepon Rp100.000, air Rp100.000, dan listrik Rp150.000 tunai.'],
+ ['12','31 Jan 2017','Jasa hukum kepada PT Graha Vero, dibayar tunai Rp5.000.000.']
+];
+/* Jurnal umum: [tx, tanggal, [[akun,d,k],...]] */
+const JU = [
+ ['1','1 Jan',[['Kas',5000000,0],['Peralatan Kantor',10000000,0],['Ekuitas Tn. Chandra',0,15000000]]],
+ ['2','1 Jan',[['Sewa Dibayar Dimuka',4500000,0],['Kas',0,4500000]]],
+ ['3','3 Jan',[['Piutang Usaha',10000000,0],['Pendapatan Jasa',0,10000000]]],
+ ['4','7 Jan',[['Kas',5000000,0],['Pendapatan Jasa',0,5000000]]],
+ ['5','9 Jan',[['Kas',50000000,0],['Utang Bank',0,50000000]]],
+ ['6','14 Jan',[['Kas',12000000,0],['Piutang Usaha',8000000,0],['Pendapatan Jasa',0,20000000]]],
+ ['7','18 Jan',[['Beban Gaji',1500000,0],['Kas',0,1500000]]],
+ ['8','20 Jan',[['Kas',8000000,0],['Piutang Usaha',0,8000000]]],
+ ['9','23 Jan',[['Utang Bank',2500000,0],['Kas',0,2500000]]],
+ ['10','25 Jan',[['Kas',5000000,0],['Pendapatan Jasa',0,5000000]]],
+ ['11a','30 Jan',[['Biaya Telepon',100000,0],['Kas',0,100000]]],
+ ['11b','30 Jan',[['Biaya Air',100000,0],['Kas',0,100000]]],
+ ['11c','30 Jan',[['Biaya Listrik',150000,0],['Kas',0,150000]]],
+ ['12','31 Jan',[['Kas',5000000,0],['Pendapatan Jasa',0,5000000]]]
+];
+/* Buku besar: [tgl, ket, ref, d, k] */
+const GL = {
+ kas:{t:'Kas (101)',side:'D',ref:'B14:G24',r:[['1 Jan','Setoran modal','JU-1',5000000,0],['1 Jan','Bayar sewa','JU-1',0,4500000],['7 Jan','Menerima pendapatan','JU-1',5000000,0],['9 Jan','Utang bank','JU-1',50000000,0],['14 Jan','Menerima pendapatan','JU-1',12000000,0],['18 Jan','Membayar gaji','JU-1',0,1500000],['20 Jan','Penerimaan piutang','JU-1',8000000,0],['23 Jan','Pembayaran utang bank','JU-1',0,2500000],['25 Jan','Menerima pendapatan','JU-1',5000000,0],['30 Jan','Bayar telepon, air, listrik','JU-1',0,350000],['31 Jan','Menerima pendapatan','JU-1',5000000,0]]},
+ piu:{t:'Piutang Usaha (102)',side:'D',ref:'B31:G33',r:[['3 Jan','Pendapatan (Karya Amanah)','JU-1',10000000,0],['14 Jan','Pendapatan (Karya Sejati)','JU-1',8000000,0],['20 Jan','Pembayaran piutang','JU-1',0,8000000]]},
+ sew:{t:'Sewa Dibayar Dimuka (105)',side:'D',ref:'B41:G42',r:[['1 Jan','Membayar sewa','JU-1',4500000,0],['31 Jan','Jurnal penyesuaian','AJP-1',0,250000]]},
+ per:{t:'Peralatan Kantor (107)',side:'D',ref:'B50:G50',r:[['1 Jan','Menyetorkan modal','JU-1',10000000,0]]},
+ aku:{t:'Akumulasi Penyusutan Peralatan',side:'K',ref:'B125:H125',r:[['31 Jan','Jurnal penyesuaian','AJP-1',0,166667]]},
+ utb:{t:'Utang Bank (203)',side:'K',ref:'B57:H58',r:[['9 Jan','Meminjam uang','JU-1',0,50000000],['23 Jan','Membayar utang','JU-1',2500000,0]]},
+ mod:{t:'Modal (301)',side:'K',ref:'B65:H65',r:[['1 Jan','Menyetorkan modal','JU-1',0,15000000]]},
+ pen:{t:'Pendapatan Jasa (404)',side:'K',ref:'B72:H76',r:[['3 Jan','Menerima pendapatan','JU-1',0,10000000],['7 Jan','Menerima pendapatan','JU-1',0,5000000],['14 Jan','Menerima pendapatan','JU-1',0,20000000],['25 Jan','Menerima pendapatan','JU-1',0,5000000],['31 Jan','Menerima pendapatan','JU-1',0,5000000]]},
+ gaj:{t:'Beban Gaji (601)',side:'D',ref:'B83:G83',r:[['18 Jan','Membayar gaji karyawan','JU-1',1500000,0]]},
+ air:{t:'Beban Air (603)',side:'D',ref:'B90:G90',r:[['30 Jan','Membayar biaya air','JU-1',100000,0]]},
+ lis:{t:'Beban Listrik (604)',side:'D',ref:'B97:G97',r:[['30 Jan','Membayar biaya listrik','JU-1',150000,0]]},
+ tel:{t:'Beban Telepon (608)',side:'D',ref:'B104:G104',r:[['30 Jan','Membayar biaya telepon','JU-1',100000,0]]},
+ bsw:{t:'Beban Sewa',side:'D',ref:'B111:G111',r:[['31 Jan','Jurnal penyesuaian 31 Jan','AJP-1',250000,0]]},
+ bpy:{t:'Beban Penyusutan Peralatan',side:'D',ref:'B118:G118',r:[['31 Jan','Jurnal penyesuaian','AJP-1',166667,0]]}
+};
+/* Arus kas: klasifikasi dari buku besar Kas */
+const CF = [
+ ['1 Jan','Setoran modal tunai','F',5000000],['1 Jan','Bayar sewa gedung 18 bulan','O',-4500000],['7 Jan','Penerimaan jasa tunai','O',5000000],
+ ['9 Jan','Pinjaman bank','F',50000000],['14 Jan','Penerimaan jasa tunai (60% × Rp20.000.000)','O',12000000],['18 Jan','Bayar gaji karyawan','O',-1500000],
+ ['20 Jan','Penerimaan piutang PT Karya Sejati','O',8000000],['23 Jan','Bayar pokok pinjaman bank','F',-2500000],['25 Jan','Penerimaan jasa tunai (Bapak Ahmad)','O',5000000],
+ ['30 Jan','Bayar telepon, air, listrik','O',-350000],['31 Jan','Penerimaan jasa tunai (PT Graha Vero)','O',5000000]
+];
+
+/* ===================== PERHITUNGAN ===================== */
+const fmt=n=>Math.abs(Math.round(n)).toLocaleString('id-ID');
+const rp=n=>n<0?'('+fmt(n)+')':fmt(n);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const N=k=>A[k].nssp;
+const pend=N('pen'), bebK=['gaj','bsw','bpy','lis','tel','air'], beban=sum(bebK.map(N)), laba=pend-beban;
+const modalAkhir=N('mod')+laba, aset=N('kas')+N('piu')+N('sew')+N('per')-N('aku'), liab=N('utb');
+const opIn=sum(CF.filter(r=>r[2]==='O'&&r[3]>0).map(r=>r[3])), opOut=sum(CF.filter(r=>r[2]==='O'&&r[3]<0).map(r=>r[3]));
+const opNet=opIn+opOut, finNet=sum(CF.filter(r=>r[2]==='F').map(r=>r[3])), kasAkhir=opNet+finNet;
+const D=Object.keys(A).filter(k=>A[k].side==='D'), K=Object.keys(A).filter(k=>A[k].side==='K');
+const nsD=sum(D.map(k=>A[k].ns)), nsK=sum(K.map(k=>A[k].ns)), npD=sum(D.map(N)), npK=sum(K.map(N));
+const T52=npK-N('aku');
+const glEnd=k=>{let b=0;GL[k].r.forEach(r=>{b+=GL[k].side==='D'?r[3]-r[4]:r[4]-r[3]});return b};
+const glMatch=Object.keys(GL).every(k=>glEnd(k)===A[k].nssp);
+const juBal={};Object.keys(A).forEach(k=>juBal[k]=0);
+const nameKey={};Object.keys(A).forEach(k=>nameKey[A[k].nama.toLowerCase()]=k);
+nameKey['ekuitas tn. chandra']='mod';nameKey['biaya telepon']='tel';nameKey['biaya air']='air';nameKey['biaya listrik']='lis';
+JU.forEach(e=>e[2].forEach(l=>{juBal[nameKey[l[0].toLowerCase()]]+=l[1]-l[2]}));
+const juMatch=Object.keys(A).every(k=>juBal[k]*(A[k].side==='D'?1:-1)===A[k].ns);
+const juD=sum(JU.map(e=>sum(e[2].map(l=>l[1]))));
+const nsAjp=Object.keys(A).every(k=>{let aj=0;AJPL.forEach(x=>{if(x.k===k)aj+=(x.d||0)-(x.c||0)});return (A[k].ns*(A[k].side==='D'?1:-1)+aj)*(A[k].side==='D'?1:-1)===A[k].nssp});
+
+/* ===================== KOMPONEN ===================== */
+const R={
+ h:t=>`<div class="r h"><div class="l">${t}</div><div></div></div>`,
+ row:(l,a,ref,ind)=>`<div class="r${ind?' in':''}"><div class="l">${l}${ref?`<span class="ref">${ref}</span>`:''}</div><div class="a">${a}</div></div>`,
+ sub:(l,a,ref)=>`<div class="r sub"><div class="l">${l}${ref?`<span class="ref">${ref}</span>`:''}</div><div class="a">${a}</div></div>`,
+ tot:(l,a,ref)=>`<div class="r tot"><div class="l">${l}${ref?`<span class="ref">${ref}</span>`:''}</div><div class="a">${a}</div></div>`
+};
+const head=(j,p)=>`<div class="head"><b>Tuan Chandra · Jasa Hukum</b><strong>${j}</strong><span>${p}</span></div>`;
+const PER='Untuk periode yang berakhir 31 Januari 2017', POS='Per 31 Januari 2017';
+const pill=(c,t)=>`<span class="pill ${c}">${t}</span>`;
+const ledger=k=>{const g=GL[k];let b=0;const rows=g.r.map(r=>{b+=g.side==='D'?r[3]-r[4]:r[4]-r[3];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="ref">${r[2]}</td><td class="n">${r[3]?rp(r[3]):''}</td><td class="n">${r[4]?rp(r[4]):''}</td><td class="n">${rp(b)}</td></tr>`}).join('');
+ return `<div class="panel scroll"><table class="t"><caption>${g.t} <span class="ref">· jawaban BB ${g.ref}</span></caption><thead><tr><th>Tgl</th><th>Keterangan</th><th>Ref</th><th class="n">Debit</th><th class="n">Kredit</th><th class="n">Saldo ${g.side==='D'?'(D)':'(K)'}</th></tr></thead><tbody>${rows}</tbody></table></div>`};
+const nsRows=Object.keys(A).map(k=>{const a=A[k];const aj=AJPL.filter(x=>x.k===k);const ad=sum(aj.map(x=>x.d||0)),ac=sum(aj.map(x=>x.c||0));
+ return {k,a,ad,ac}});
+
+/* ===================== TAMBAHAN HITUNGAN ===================== */
+const pct=(x,d=1)=>(x*100).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const dec=(x,d=2)=>x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const netPer=N('per')-N('aku');
+const margin=laba/pend, bebanR=beban/pend, roe=laba/modalAkhir, roa=laba/aset, der=liab/modalAkhir, dar=liab/aset;
+const kasOpLaba=opNet/laba, piuPend=N('piu')/pend, kasUtang=N('kas')/liab, gajiBeban=N('gaj')/beban;
+const asetKomp=[['Kas',N('kas')],['Piutang usaha',N('piu')],['Sewa dibayar dimuka',N('sew')],['Peralatan kantor (neto)',netPer]];
+const bar=(label,val,tot,text)=>`<div class="bar-row"><div class="bl">${label}</div><div class="bt"><i style="width:${(val/tot*100).toFixed(1)}%"></i></div><div class="bv">${text}</div></div>`;
+
+/* komponen tab di dalam slide */
+let tabId=0;
+const tabs=(items)=>{const g='g'+(++tabId);return `<div class="tabs" role="tablist">${items.map((t,i)=>`<button type="button" class="tb${i===0?' on':''}" data-g="${g}" data-i="${i}" role="tab">${t[0]}</button>`).join('')}</div>${items.map((t,i)=>`<div class="tp${i===0?' on':''}" data-g="${g}" data-i="${i}">${t[1]}</div>`).join('')}`};
+const two=(l,r)=>`<div class="grid g2"><div>${l}</div><div>${r}</div></div>`;
+const kas_=(a)=>a.map(r=>R.row(r[1],rp(r[3]),r[0]+' 2017',1)).join('');
+const cfRows=kas_;
+
+/* laporan lengkap (dipakai di slide 14) */
+const rLabaRugi=`<div class="panel stmt">${head('Laporan Laba Rugi dan Penghasilan Komprehensif Lain',PER)}
+${R.h('Pendapatan')}${R.row('Pendapatan jasa hukum',rp(pend),'NSSP T44',1)}${R.sub('Total pendapatan',rp(pend))}
+${R.h('Beban operasional')}${bebK.map(k=>R.row(A[k].nama,rp(N(k)),'NSSP '+A[k].ref,1)).join('')}
+${R.sub('Total beban operasional',rp(beban),bebK.map(k=>rp(N(k))).join(' + '))}
+${R.tot('Laba bersih periode berjalan',rp(laba),rp(pend)+' − '+rp(beban))}
+${R.h('Penghasilan komprehensif lain')}${R.row('Penghasilan komprehensif lain','0','',1)}
+${R.tot('Total penghasilan komprehensif',rp(laba))}</div>`;
+const rEkuitas=`<div class="panel stmt">${head('Laporan Perubahan Ekuitas',PER)}
+${R.row('Modal Tn. Chandra, 1 Januari 2017','0')}
+${R.row('Setoran modal (kas 5.000.000 + peralatan 10.000.000)',rp(N('mod')),'NSSP T43')}
+${R.row('Laba bersih periode berjalan',rp(laba),'Laporan laba rugi')}
+${R.row('Prive','0')}
+${R.tot('Modal Tn. Chandra, 31 Januari 2017',rp(modalAkhir),rp(N('mod'))+' + '+rp(laba)+' − 0')}</div>`;
+const rPosisi=`<div class="panel stmt">${head('Laporan Posisi Keuangan',POS)}
+${R.h('Aset')}${R.row('Kas',rp(N('kas')),'NSSP S38',1)}${R.row('Piutang usaha',rp(N('piu')),'NSSP S39',1)}${R.row('Sewa dibayar dimuka',rp(N('sew')),'NSSP S40',1)}
+${R.row('Peralatan kantor',rp(N('per')),'NSSP S41',1)}${R.row('Akumulasi penyusutan peralatan',rp(-N('aku')),'NSSP T51',1)}
+${R.tot('Total aset',rp(aset))}
+${R.h('Liabilitas')}${R.row('Utang bank',rp(N('utb')),'NSSP T42',1)}${R.sub('Total liabilitas',rp(liab))}
+${R.h('Ekuitas')}${R.row('Modal Tn. Chandra',rp(modalAkhir),'Laporan perubahan ekuitas',1)}${R.sub('Total ekuitas',rp(modalAkhir))}
+${R.tot('Total liabilitas dan ekuitas',rp(liab+modalAkhir),rp(liab)+' + '+rp(modalAkhir))}</div>`;
+const rArus=`<div class="panel stmt">${head('Laporan Arus Kas',PER)}
+${R.h('Aktivitas operasi')}${kas_(CF.filter(r=>r[2]==='O'&&r[3]>0))}${R.sub('Total penerimaan kas operasi',rp(opIn))}
+${kas_(CF.filter(r=>r[2]==='O'&&r[3]<0))}${R.sub('Total pengeluaran kas operasi',rp(opOut))}
+${R.sub('Kas bersih dari aktivitas operasi',rp(opNet),rp(opIn)+' − '+rp(-opOut))}
+${R.h('Aktivitas investasi')}${R.row('Tidak ada transaksi kas investasi','0','Peralatan diterima sebagai setoran modal',1)}
+${R.h('Aktivitas pendanaan')}${kas_(CF.filter(r=>r[2]==='F'))}${R.sub('Kas bersih dari aktivitas pendanaan',rp(finNet))}
+${R.sub('Kenaikan bersih kas',rp(opNet+finNet))}${R.row('Kas awal periode','0')}
+${R.tot('Kas akhir periode',rp(kasAkhir),'Sama dengan kas pada laporan posisi keuangan')}</div>
+<div class="calc" style="margin-top:12px">Rekonsiliasi: laba bersih ${rp(laba)} + penyusutan ${rp(N('bpy'))} − kenaikan piutang ${rp(N('piu'))} − kenaikan sewa dibayar dimuka ${rp(N('sew'))} = ${rp(laba+N('bpy')-N('piu')-N('sew'))} (kas bersih operasi)</div>`;
+const rCalk=`<div class="grid g2">
+<div class="card"><h4>1. Informasi umum</h4><p>Usaha jasa hukum milik perorangan Tuan Chandra, mulai beroperasi 1 Januari 2017. Laporan ini mencakup 1–31 Januari 2017 dalam Rupiah.</p></div>
+<div class="card"><h4>2. Dasar penyusunan dan kebijakan akuntansi</h4><ul><li>Basis akrual: pendapatan diakui saat jasa diberikan.</li><li>Laporan disusun dari neraca saldo setelah penyesuaian (NSSP).</li><li>Sewa dibayar dimuka diamortisasi per bulan sepanjang masa sewa.</li><li>Peralatan dicatat sebesar nilai setoran dan disusutkan dengan metode garis lurus.</li></ul></div>
+<div class="card"><h4>3. Kas · Rp ${rp(N('kas'))}</h4><p>Penerimaan Rp 90.000.000 dan pengeluaran Rp 8.850.000 selama Januari 2017.</p></div>
+<div class="card"><h4>4. Piutang usaha · Rp ${rp(N('piu'))}</h4><p>Tagihan kepada PT Karya Amanah atas jasa 3 Januari 2017, jatuh tempo bulan berikutnya. Piutang PT Karya Sejati Rp 8.000.000 lunas pada 20 Januari 2017.</p></div>
+<div class="card"><h4>5. Sewa dibayar dimuka · Rp ${rp(N('sew'))}</h4><p>Sewa gedung 18 bulan (1 Januari 2017 – 30 Juni 2018) dibayar Rp 4.500.000. Beban per bulan Rp 250.000; sisa 17 bulan.</p></div>
+<div class="card"><h4>6. Peralatan kantor · nilai buku Rp ${rp(netPer)}</h4><p>Harga perolehan Rp 10.000.000. Penyusutan garis lurus 5 tahun: 10.000.000 ÷ 60 = Rp 166.667 per bulan. Akumulasi penyusutan Rp ${rp(N('aku'))}.</p></div>
+<div class="card"><h4>7. Utang bank · Rp ${rp(N('utb'))}</h4><p>Pinjaman Rp 50.000.000 diterima 9 Januari 2017, pokok Rp 2.500.000 dibayar 23 Januari 2017.</p></div>
+<div class="card"><h4>8. Ekuitas · Rp ${rp(modalAkhir)}</h4><p>Modal disetor Rp 15.000.000 (kas 5.000.000 + peralatan 10.000.000) ditambah laba bersih Rp ${rp(laba)}.</p></div>
+<div class="card"><h4>9. Pendapatan jasa · Rp ${rp(pend)}</h4><ul><li>PT Karya Amanah: 10.000.000</li><li>Klien, 7 Januari: 5.000.000</li><li>PT Karya Sejati: 20.000.000</li><li>Bapak Ahmad: 5.000.000</li><li>PT Graha Vero: 5.000.000</li></ul></div>
+<div class="card"><h4>10. Beban dan penyesuaian · Rp ${rp(beban)}</h4><p>Gaji 1.500.000; telepon 100.000; air 100.000; listrik 150.000. Jurnal penyesuaian AJP-1 (31 Januari 2017): beban sewa 250.000 dan beban penyusutan 166.667.</p></div>
+</div>`;
+
+/* ===================== 16 SLIDE ===================== */
+const S=[];
+const add=(sec,title,html,cls)=>S.push({sec,title,html,cls});
+
+/* 1 */
+S.push({sec:'Cover',title:'Cover',cls:'cover',html:`
+<p class="sec">Pengantar Akuntansi · Pertemuan Laporan Keuangan</p>
+<h1>Penyusunan Laporan Keuangan Perusahaan Jasa</h1>
+<p>Lima komponen laporan keuangan dan penerapannya pada studi kasus Tuan Chandra, jasa hukum, periode Januari 2017.</p>
+<div class="meta">Global Accounting Club (GAC)<br>Satuan: Rupiah (Rp)</div>`});
+
+/* 2 */
+add('Pembuka','Tujuan pembelajaran',`
+<h2>Tujuan pembelajaran</h2>
+<p class="lead">Setelah mengikuti materi ini, peserta mampu:</p>
+<div class="grid">
+${[['Menjelaskan','pengertian, tujuan, dan manfaat laporan keuangan.'],['Menyebutkan','lima komponen laporan keuangan beserta fungsi dan unsurnya.'],['Menguraikan','hubungan antara kelima laporan keuangan.'],['Menyusun','laporan keuangan perusahaan jasa dari neraca saldo setelah penyesuaian.'],['Menafsirkan','hasil laporan keuangan untuk menilai kinerja dan posisi keuangan usaha.']].map((x,i)=>`<div class="card"><h4>${i+1}. ${x[0]}</h4><p>${x[1]}</p></div>`).join('')}
+</div>`);
+
+/* 3 */
+add('Konsep','Pengertian laporan keuangan',`
+<h2>Pengertian laporan keuangan</h2>
+${two(`<div class="card big"><p>Laporan keuangan adalah penyajian terstruktur mengenai posisi keuangan dan kinerja keuangan suatu entitas pada periode tertentu. Penyajiannya mengacu pada PSAK 1 tentang Penyajian Laporan Keuangan.</p></div>
+<h3>Karakteristik kualitatif</h3>
+<div class="grid"><div class="card"><h4>Fundamental</h4><ul><li>Relevan</li><li>Representasi tepat</li></ul></div><div class="card"><h4>Penguat</h4><ul><li>Dapat dibandingkan</li><li>Dapat diverifikasi</li><li>Tepat waktu</li><li>Dapat dipahami</li></ul></div></div>`,
+`<h3>Pengguna laporan keuangan</h3>
+<div class="panel scroll"><table class="t"><thead><tr><th>Pengguna</th><th>Kebutuhan informasi</th></tr></thead><tbody>
+<tr><td>Pemilik</td><td>Laba usaha dan nilai modal</td></tr>
+<tr><td>Manajemen</td><td>Dasar pengambilan keputusan operasional</td></tr>
+<tr><td>Kreditur (bank)</td><td>Kemampuan membayar utang</td></tr>
+<tr><td>Investor</td><td>Prospek dan risiko usaha</td></tr>
+<tr><td>Pemerintah</td><td>Dasar perpajakan dan pengawasan</td></tr></tbody></table></div>`)}`);
+
+/* 4 */
+add('Konsep','Tujuan dan manfaat',`
+<h2>Tujuan dan manfaat laporan keuangan</h2>
+<div class="grid g2">
+<div class="card"><h4>Tujuan</h4><ul><li>Menyediakan informasi posisi keuangan: aset, liabilitas, dan ekuitas.</li><li>Menyediakan informasi kinerja: pendapatan, beban, dan laba.</li><li>Menyediakan informasi arus kas: dari mana kas diperoleh dan ke mana digunakan.</li><li>Menunjukkan pertanggungjawaban manajemen atas sumber daya yang dikelola.</li></ul></div>
+<div class="card"><h4>Manfaat</h4><ul><li>Dasar keputusan pemilik dan manajemen.</li><li>Dasar penilaian kelayakan kredit oleh bank.</li><li>Alat evaluasi efisiensi biaya dan profitabilitas.</li><li>Dasar perencanaan dan penganggaran periode berikutnya.</li><li>Dasar pelaporan pajak.</li></ul></div>
+</div>
+<h3>Penerapan pada kasus Tuan Chandra</h3>
+<div class="kpis">
+<div class="kpi"><small>Pemilik melihat</small><b>Laba Rp ${rp(laba)}</b><em>kinerja Januari 2017</em></div>
+<div class="kpi"><small>Bank melihat</small><b>Utang Rp ${rp(liab)}</b><em>kas Rp ${rp(N('kas'))} menutupinya</em></div>
+<div class="kpi"><small>Manajemen melihat</small><b>Beban ${pct(bebanR)}</b><em>dari pendapatan</em></div>
+</div>`);
+
+/* 5 */
+add('Konsep','Lima komponen',`
+<h2>Lima komponen laporan keuangan</h2>
+<p class="lead">Lima laporan yang disusun berurutan dan saling terhubung.</p>
+<div class="panel scroll"><table class="t"><thead><tr><th>Komponen</th><th>Fungsi</th><th>Isi utama</th><th>Waktu</th></tr></thead><tbody>
+<tr><td><b>1. Laporan laba rugi dan penghasilan komprehensif lain</b></td><td>Mengukur kinerja usaha</td><td>Pendapatan, beban, laba atau rugi bersih, penghasilan komprehensif lain</td><td>Satu periode</td></tr>
+<tr><td><b>2. Laporan perubahan ekuitas</b></td><td>Menjelaskan perubahan modal pemilik</td><td>Modal awal, setoran, laba atau rugi, prive, modal akhir</td><td>Satu periode</td></tr>
+<tr><td><b>3. Laporan posisi keuangan (neraca)</b></td><td>Menunjukkan kekayaan dan sumber pendanaan</td><td>Aset, liabilitas, ekuitas</td><td>Pada tanggal tertentu</td></tr>
+<tr><td><b>4. Laporan arus kas</b></td><td>Menjelaskan perubahan kas</td><td>Arus kas operasi, investasi, pendanaan</td><td>Satu periode</td></tr>
+<tr><td><b>5. Catatan atas laporan keuangan (CALK)</b></td><td>Menjelaskan angka dan kebijakan akuntansi</td><td>Informasi umum, dasar penyusunan, rincian akun, pengungkapan</td><td>Menyertai keempat laporan</td></tr>
+</tbody></table></div>
+<h3>Urutan penyusunan</h3>
+<div class="flow"><div>Laba rugi</div><div>Perubahan ekuitas</div><div>Posisi keuangan</div><div>Arus kas</div><div>CALK</div></div>`);
+
+/* 6 */
+add('Konsep','Hubungan lima laporan',`
+<h2>Hubungan antara kelima laporan keuangan</h2>
+<p class="lead">Angka dari satu laporan menjadi masukan laporan berikutnya.</p>
+<div class="rel">
+ <div class="rb">Laporan laba rugi</div><div class="rl">laba bersih<br><b>${rp(laba)}</b></div><div class="rb">Laporan perubahan ekuitas</div><div class="rl">modal akhir<br><b>${rp(modalAkhir)}</b></div><div class="rb hl">Laporan posisi keuangan</div>
+</div>
+<div class="rel">
+ <div class="rb">Laporan arus kas</div><div class="rl">kas akhir<br><b>${rp(kasAkhir)}</b></div><div class="rb hl">Kas pada laporan posisi keuangan</div>
+</div>
+<div class="rel"><div class="rb wide">Catatan atas laporan keuangan menjelaskan seluruh angka pada keempat laporan</div></div>
+<h3>Angka penghubung pada kasus</h3>
+<div class="panel scroll"><table class="t"><thead><tr><th>Angka</th><th class="n">Nilai</th><th>Dari</th><th>Ke</th></tr></thead><tbody>
+<tr><td>Laba bersih</td><td class="n">${rp(laba)}</td><td>Laba rugi</td><td>Perubahan ekuitas</td></tr>
+<tr><td>Modal akhir</td><td class="n">${rp(modalAkhir)}</td><td>Perubahan ekuitas</td><td>Posisi keuangan (ekuitas)</td></tr>
+<tr><td>Kas akhir</td><td class="n">${rp(kasAkhir)}</td><td>Arus kas</td><td>Posisi keuangan (aset)</td></tr>
+<tr><td>Persamaan akuntansi</td><td class="n">${rp(aset)}</td><td>Aset</td><td>= Liabilitas ${rp(liab)} + Ekuitas ${rp(modalAkhir)}</td></tr></tbody></table></div>`);
+
+/* 7 */
+add('Komponen','Laporan laba rugi',`
+<h2>Laporan laba rugi</h2>
+${two(`<div class="card"><h4>Pengertian</h4><p>Laporan yang menyajikan pendapatan dan beban selama satu periode untuk menentukan laba atau rugi bersih.</p></div>
+<div class="card"><h4>Unsur</h4><ul><li><b>Pendapatan:</b> penghasilan dari kegiatan usaha.</li><li><b>Beban:</b> pengorbanan ekonomi untuk memperoleh pendapatan.</li><li><b>Laba atau rugi bersih:</b> selisih pendapatan dan beban.</li><li><b>Penghasilan komprehensif lain:</b> pos di luar laba rugi.</li></ul></div>
+<div class="calc">Laba bersih = Total pendapatan − Total beban</div>
+<div class="card"><h4>Sumber data</h4><p>Akun pendapatan dan beban pada NSSP, setelah penyesuaian.</p></div>`,
+`<div class="panel stmt">${head('Laporan Laba Rugi','Januari 2017')}
+${R.row('Pendapatan jasa hukum',rp(pend),'NSSP T44')}
+${R.row('Total beban operasional',rp(beban),'6 akun beban')}
+${R.tot('Laba bersih',rp(laba),rp(pend)+' − '+rp(beban))}</div>
+<div class="calc" style="margin-top:12px">Margin laba bersih = ${rp(laba)} ÷ ${rp(pend)} = ${pct(margin)}</div>`)}`);
+
+/* 8 */
+add('Komponen','Laporan perubahan ekuitas',`
+<h2>Laporan perubahan ekuitas</h2>
+${two(`<div class="card"><h4>Pengertian</h4><p>Laporan yang menjelaskan perubahan modal pemilik selama satu periode.</p></div>
+<div class="card"><h4>Unsur</h4><ul><li><b>Modal awal:</b> saldo modal di awal periode.</li><li><b>Setoran modal:</b> tambahan investasi pemilik.</li><li><b>Laba atau rugi bersih:</b> dari laporan laba rugi.</li><li><b>Prive:</b> pengambilan pribadi pemilik.</li></ul></div>
+<div class="calc">Modal akhir = Modal awal + Setoran modal + Laba bersih − Prive</div>`,
+`<div class="panel stmt">${head('Laporan Perubahan Ekuitas','Januari 2017')}
+${R.row('Modal awal','0')}${R.row('Setoran modal',rp(N('mod')),'NSSP T43')}${R.row('Laba bersih',rp(laba),'Laporan laba rugi')}${R.row('Prive','0')}
+${R.tot('Modal akhir',rp(modalAkhir))}</div>
+<div class="calc" style="margin-top:12px">${rp(0)} + ${rp(N('mod'))} + ${rp(laba)} − 0 = ${rp(modalAkhir)}</div>`)}`);
+
+/* 9 */
+add('Komponen','Laporan posisi keuangan',`
+<h2>Laporan posisi keuangan</h2>
+${two(`<div class="card"><h4>Pengertian</h4><p>Laporan yang menyajikan aset, liabilitas, dan ekuitas pada tanggal tertentu.</p></div>
+<div class="card"><h4>Unsur</h4><ul><li><b>Aset:</b> sumber daya yang dikuasai dan memberi manfaat ekonomi.</li><li><b>Liabilitas:</b> kewajiban kepada pihak lain.</li><li><b>Ekuitas:</b> hak pemilik atas aset setelah dikurangi liabilitas.</li></ul></div>
+<div class="calc">Aset = Liabilitas + Ekuitas</div>
+<div class="card"><h4>Urutan penyajian</h4><p>Aset disusun dari yang paling likuid; liabilitas dari yang paling cepat jatuh tempo.</p></div>`,
+`<div class="panel stmt">${head('Laporan Posisi Keuangan',POS)}
+${R.row('Kas',rp(N('kas')),'',1)}${R.row('Piutang usaha',rp(N('piu')),'',1)}${R.row('Sewa dibayar dimuka',rp(N('sew')),'',1)}${R.row('Peralatan kantor (neto)',rp(netPer),'10.000.000 − 166.667',1)}
+${R.tot('Total aset',rp(aset))}
+${R.row('Utang bank',rp(liab),'',1)}${R.row('Modal Tn. Chandra',rp(modalAkhir),'',1)}
+${R.tot('Total liabilitas dan ekuitas',rp(liab+modalAkhir))}</div>`)}`);
+
+/* 10 */
+add('Komponen','Laporan arus kas',`
+<h2>Laporan arus kas</h2>
+${two(`<div class="card"><h4>Pengertian</h4><p>Laporan yang menyajikan penerimaan dan pengeluaran kas selama satu periode, dikelompokkan menurut aktivitas.</p></div>
+<div class="card"><h4>Tiga aktivitas</h4><ul><li><b>Operasi:</b> kas dari kegiatan utama usaha.</li><li><b>Investasi:</b> perolehan dan pelepasan aset jangka panjang.</li><li><b>Pendanaan:</b> modal pemilik dan pinjaman.</li></ul></div>
+<div class="card"><h4>Metode penyajian</h4><p>Metode langsung menyajikan penerimaan dan pengeluaran kas. Metode tidak langsung menyesuaikan laba bersih ke arus kas operasi. Hasil keduanya sama.</p></div>
+<div class="calc">Kas akhir = Kas awal + Operasi + Investasi + Pendanaan</div>`,
+`<div class="panel stmt">${head('Laporan Arus Kas','Januari 2017')}
+${R.row('Kas bersih dari aktivitas operasi',rp(opNet),rp(opIn)+' − '+rp(-opOut))}
+${R.row('Kas bersih dari aktivitas investasi','0')}
+${R.row('Kas bersih dari aktivitas pendanaan',rp(finNet),'5.000.000 + 50.000.000 − 2.500.000')}
+${R.sub('Kenaikan bersih kas',rp(kasAkhir))}${R.row('Kas awal','0')}
+${R.tot('Kas akhir',rp(kasAkhir))}</div>
+<div class="calc" style="margin-top:12px">Laba bersih ${rp(laba)} ≠ arus kas operasi ${rp(opNet)}
+Laba memakai basis akrual; arus kas memakai basis kas.</div>`)}`);
+
+/* 11 */
+add('Komponen','Catatan atas laporan keuangan',`
+<h2>Catatan atas laporan keuangan (CALK)</h2>
+${two(`<div class="card"><h4>Pengertian</h4><p>Bagian laporan keuangan yang menjelaskan angka pada keempat laporan, kebijakan akuntansi, dan informasi pendukung.</p></div>
+<div class="card"><h4>Isi umum CALK</h4><ul><li>Informasi umum entitas.</li><li>Dasar penyusunan laporan.</li><li>Kebijakan akuntansi yang diterapkan.</li><li>Rincian dan penjelasan pos laporan.</li><li>Pengungkapan lain yang relevan.</li></ul></div>`,
+`<div class="card"><h4>Contoh CALK pada kasus</h4><ul>
+<li><b>Dasar penyusunan:</b> basis akrual, dari NSSP.</li>
+<li><b>Sewa dibayar dimuka:</b> Rp 4.500.000 untuk 18 bulan, beban Rp 250.000 per bulan, saldo Rp ${rp(N('sew'))}.</li>
+<li><b>Peralatan:</b> Rp 10.000.000, garis lurus 5 tahun, penyusutan Rp 166.667 per bulan.</li>
+<li><b>Utang bank:</b> pinjaman Rp 50.000.000 dikurangi pokok Rp 2.500.000 = Rp ${rp(liab)}.</li>
+<li><b>Piutang:</b> Rp ${rp(N('piu'))} dari PT Karya Amanah.</li></ul>
+<p class="ref" style="margin-top:8px">CALK lengkap ada pada slide 14, tab CALK, dan slide 19.</p></div>`)}`);
+
+/* 12 */
+add('Penyusunan','Tahapan penyusunan',`
+<h2>Tahapan penyusunan laporan keuangan</h2>
+<p class="lead">Tujuh tahap berurutan; hasil tiap tahap menjadi bahan tahap berikutnya.</p>
+<div class="panel scroll"><table class="t"><thead><tr><th>Tahap</th><th>Kegiatan</th><th>Hasil pada kasus Tuan Chandra</th></tr></thead><tbody>
+<tr><td class="n">1</td><td><b>Analisis transaksi</b><br>Mengidentifikasi akun yang terpengaruh dan sisi debit atau kredit.</td><td>12 transaksi Januari 2017</td></tr>
+<tr><td class="n">2</td><td><b>Jurnal umum</b><br>Mencatat transaksi berurutan menurut tanggal.</td><td>14 baris jurnal, total Rp ${rp(juD)}</td></tr>
+<tr><td class="n">3</td><td><b>Posting ke buku besar</b><br>Memindahkan jurnal ke akun masing-masing dan menghitung saldo.</td><td>14 akun buku besar, saldo akhir tiap akun</td></tr>
+<tr><td class="n">4</td><td><b>Neraca saldo</b><br>Mendaftar saldo akun dan menguji kesamaan debit dan kredit.</td><td>Debit = kredit = Rp ${rp(nsD)}</td></tr>
+<tr><td class="n">5</td><td><b>Jurnal penyesuaian</b><br>Mengakui beban dan pendapatan yang belum tercatat pada akhir periode.</td><td>AJP-1: beban sewa 250.000 dan penyusutan 166.667</td></tr>
+<tr><td class="n">6</td><td><b>Neraca saldo setelah penyesuaian</b><br>Menggabungkan neraca saldo dan penyesuaian.</td><td>Debit = kredit = Rp ${rp(npD)}</td></tr>
+<tr><td class="n">7</td><td><b>Penyusunan lima laporan</b><br>Laba rugi, perubahan ekuitas, posisi keuangan, arus kas, CALK.</td><td>Laba Rp ${rp(laba)}, aset Rp ${rp(aset)}, kas Rp ${rp(kasAkhir)}</td></tr>
+</tbody></table></div>`);
+
+/* 13 */
+const ledgerAll=Object.keys(GL).map(ledger).join('');
+const nsTable=`<div class="panel scroll"><table class="t"><thead><tr><th>No</th><th>Akun</th><th class="n">Debit</th><th class="n">Kredit</th></tr></thead><tbody>
+${D.concat(K).filter(k=>A[k].ns>0).sort((a,b)=>A[a].no.localeCompare(A[b].no)).map(k=>`<tr><td>${A[k].no}</td><td>${A[k].nama}</td><td class="n">${A[k].side==='D'?rp(A[k].ns):''}</td><td class="n">${A[k].side==='K'?rp(A[k].ns):''}</td></tr>`).join('')}
+<tr class="total"><td></td><td>Total</td><td class="n">${rp(nsD)}</td><td class="n">${rp(nsK)}</td></tr></tbody></table></div>`;
+const jurnalTable=`<div class="panel scroll"><table class="t"><thead><tr><th>Tx</th><th>Tgl</th><th>Akun</th><th class="n">Debit</th><th class="n">Kredit</th></tr></thead><tbody>
+${JU.map(e=>e[2].map((l,i)=>`<tr><td>${i===0?e[0]:''}</td><td>${i===0?e[1]:''}</td><td style="padding-left:${l[2]?'34px':'10px'}">${l[0]}</td><td class="n">${l[1]?rp(l[1]):''}</td><td class="n">${l[2]?rp(l[2]):''}</td></tr>`).join('')).join('')}
+<tr class="total"><td colspan="3">Total</td><td class="n">${rp(juD)}</td><td class="n">${rp(juD)}</td></tr></tbody></table></div>`;
+const ajpHtml=`<div class="grid g2">
+ <div class="card"><h4>1. Beban sewa</h4><div class="calc">4.500.000 ÷ 18 bulan = 250.000 per bulan
+Sisa sewa dibayar dimuka = 4.500.000 − 250.000 = 4.250.000</div><p>Debit Beban Sewa 250.000 · Kredit Sewa Dibayar Dimuka 250.000</p></div>
+ <div class="card"><h4>2. Beban penyusutan peralatan</h4><div class="calc">10.000.000 ÷ 60 bulan = 166.667 per bulan
+(garis lurus, umur 5 tahun)</div><p>Debit Beban Penyusutan 166.667 · Kredit Akumulasi Penyusutan 166.667</p></div></div>
+<div class="panel scroll" style="margin-top:12px"><table class="t"><thead><tr><th>Akun</th><th class="n">Debit</th><th class="n">Kredit</th></tr></thead><tbody>
+<tr><td>Beban Sewa</td><td class="n">250.000</td><td></td></tr><tr><td style="padding-left:34px">Sewa Dibayar Dimuka</td><td></td><td class="n">250.000</td></tr>
+<tr><td>Beban Penyusutan Peralatan</td><td class="n">166.667</td><td></td></tr><tr><td style="padding-left:34px">Akumulasi Penyusutan Peralatan</td><td></td><td class="n">166.667</td></tr>
+<tr class="total"><td>Total</td><td class="n">416.667</td><td class="n">416.667</td></tr></tbody></table></div>`;
+const nsspTable=`<div class="panel scroll"><table class="t"><thead><tr><th>Akun</th><th class="n">NS D</th><th class="n">NS K</th><th class="n">AJP D</th><th class="n">AJP K</th><th class="n">NSSP D</th><th class="n">NSSP K</th></tr></thead><tbody>
+${nsRows.map(({k,a,ad,ac})=>`<tr><td>${a.nama}</td><td class="n">${a.side==='D'&&a.ns?rp(a.ns):''}</td><td class="n">${a.side==='K'&&a.ns?rp(a.ns):''}</td><td class="n">${ad?rp(ad):''}</td><td class="n">${ac?rp(ac):''}</td><td class="n">${a.side==='D'?rp(a.nssp):''}</td><td class="n">${a.side==='K'?rp(a.nssp):''}</td></tr>`).join('')}
+<tr class="total"><td>Total</td><td class="n">${rp(nsD)}</td><td class="n">${rp(nsK)}</td><td class="n">416.667</td><td class="n">416.667</td><td class="n">${rp(npD)}</td><td class="n">${rp(npK)}</td></tr></tbody></table></div>`;
+add('Studi kasus','Studi kasus perusahaan jasa',`
+<h2>Studi kasus perusahaan jasa</h2>
+<p class="lead">Tuan Chandra mendirikan usaha jasa hukum pada 1 Januari 2017. Pilih tab untuk melihat tiap tahap pengerjaan.</p>
+${tabs([
+ ['Transaksi',`<div class="panel scroll"><table class="t"><thead><tr><th>No</th><th>Tanggal</th><th>Uraian transaksi</th></tr></thead><tbody>${TX.map(t=>`<tr><td class="n">${t[0]}</td><td style="white-space:nowrap">${t[1]}</td><td>${t[2]}</td></tr>`).join('')}</tbody></table></div>`],
+ ['Jurnal umum',jurnalTable],
+ ['Buku besar',`<div class="grid g2">${ledgerAll}</div>`],
+ ['Neraca saldo',nsTable],
+ ['Penyesuaian',ajpHtml],
+ ['NSSP',nsspTable]
+])}`);
+
+/* 14 */
+add('Hasil','Hasil penyusunan laporan keuangan',`
+<h2>Hasil penyusunan laporan keuangan</h2>
+<p class="lead">Kelima laporan Tuan Chandra untuk Januari 2017, disusun dari NSSP.</p>
+${tabs([['Laba rugi',rLabaRugi],['Perubahan ekuitas',rEkuitas],['Posisi keuangan',rPosisi],['Arus kas',rArus],['CALK',rCalk]])}`);
+
+/* ===== JAWABAN LENGKAP 5 LAPORAN ===== */
+const steps=(a)=>`<div class="card"><h4>Langkah pengerjaan</h4><ol class="st">${a.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+add('Jawaban','Jawaban 1: Laba rugi',`
+<h2>Jawaban 1 · Laporan laba rugi dan penghasilan komprehensif lain</h2>
+${two(`<div class="card"><h4>Pengertian</h4><p>Laporan yang menyajikan pendapatan dan beban selama satu periode untuk menentukan laba atau rugi bersih, ditambah pos penghasilan komprehensif lain.</p></div>
+${steps(['Ambil akun pendapatan dan beban dari NSSP.','Jumlahkan pendapatan: Rp '+rp(pend)+'.','Jumlahkan beban: '+bebK.map(k=>rp(N(k))).join(' + ')+' = Rp '+rp(beban)+'.','Laba bersih = '+rp(pend)+' − '+rp(beban)+' = Rp '+rp(laba)+'.','Penghasilan komprehensif lain tidak ada, sehingga total penghasilan komprehensif sama dengan laba bersih.'])}
+<div class="calc">Laba bersih = Pendapatan − Beban
+          = ${rp(pend)} − ${rp(beban)}
+          = ${rp(laba)}</div>`,rLabaRugi)}`);
+
+add('Jawaban','Jawaban 2: Perubahan ekuitas',`
+<h2>Jawaban 2 · Laporan perubahan ekuitas</h2>
+${two(`<div class="card"><h4>Pengertian</h4><p>Laporan yang menjelaskan perubahan modal pemilik selama satu periode akibat setoran modal, laba atau rugi bersih, dan prive.</p></div>
+${steps(['Modal awal 1 Januari 2017 adalah nol karena usaha baru berdiri.','Tambahkan setoran modal 1 Januari 2017: kas 5.000.000 + peralatan 10.000.000 = Rp '+rp(N('mod'))+'.','Tambahkan laba bersih dari laporan laba rugi: Rp '+rp(laba)+'.','Prive pada periode ini nol.','Modal akhir = Rp '+rp(modalAkhir)+', dibawa ke laporan posisi keuangan.'])}
+<div class="calc">Modal akhir = Modal awal + Setoran + Laba − Prive
+           = 0 + ${rp(N('mod'))} + ${rp(laba)} − 0
+           = ${rp(modalAkhir)}</div>`,rEkuitas)}`);
+
+add('Jawaban','Jawaban 3: Posisi keuangan',`
+<h2>Jawaban 3 · Laporan posisi keuangan (neraca)</h2>
+${two(`<div class="card"><h4>Pengertian</h4><p>Laporan yang menyajikan aset, liabilitas, dan ekuitas pada tanggal tertentu, yaitu 31 Januari 2017.</p></div>
+${steps(['Ambil saldo aset dari NSSP: kas, piutang, sewa dibayar dimuka, peralatan.','Kurangkan akumulasi penyusutan dari peralatan: 10.000.000 − 166.667 = '+rp(netPer)+'.','Total aset = '+rp(N('kas'))+' + '+rp(N('piu'))+' + '+rp(N('sew'))+' + '+rp(netPer)+' = Rp '+rp(aset)+'.','Liabilitas: utang bank Rp '+rp(liab)+'.','Ekuitas: modal akhir Rp '+rp(modalAkhir)+' dari laporan perubahan ekuitas.','Uji: aset = liabilitas + ekuitas.'])}
+<div class="calc">Aset                   = ${rp(aset)}
+Liabilitas + Ekuitas   = ${rp(liab)} + ${rp(modalAkhir)} = ${rp(liab+modalAkhir)}
+Selisih                = ${rp(aset-liab-modalAkhir)}</div>`,rPosisi)}`);
+
+add('Jawaban','Jawaban 4: Arus kas',`
+<h2>Jawaban 4 · Laporan arus kas</h2>
+${two(`<div class="card"><h4>Pengertian</h4><p>Laporan yang menyajikan penerimaan dan pengeluaran kas selama satu periode menurut aktivitas operasi, investasi, dan pendanaan.</p></div>
+${steps(['Ambil seluruh mutasi dari buku besar Kas.','Kelompokkan: penerimaan jasa, piutang, dan pembayaran biaya masuk operasi; setoran modal dan pinjaman bank masuk pendanaan.','Operasi: '+rp(opIn)+' − '+rp(-opOut)+' = '+rp(opNet)+'.','Investasi: nol, karena peralatan diterima sebagai setoran modal, bukan dibeli dengan kas.','Pendanaan: 5.000.000 + 50.000.000 − 2.500.000 = '+rp(finNet)+'.','Kas akhir = 0 + '+rp(opNet)+' + 0 + '+rp(finNet)+' = Rp '+rp(kasAkhir)+', sama dengan kas pada neraca.'])}
+<div class="calc">Kas akhir = Kas awal + Operasi + Investasi + Pendanaan
+         = 0 + ${rp(opNet)} + 0 + ${rp(finNet)}
+         = ${rp(kasAkhir)}</div>`,rArus)}`);
+
+add('Jawaban','Jawaban 5: CALK',`
+<h2>Jawaban 5 · Catatan atas laporan keuangan</h2>
+<div class="grid g2">
+<div class="card"><h4>Pengertian</h4><p>Bagian laporan keuangan yang menjelaskan angka pada keempat laporan, kebijakan akuntansi, dan informasi pendukung.</p></div>
+${steps(['Tulis informasi umum entitas dan periode laporan.','Tulis dasar penyusunan dan kebijakan akuntansi.','Jelaskan setiap akun neraca: saldo, mutasi, dan perhitungannya.','Jelaskan pendapatan dan beban beserta jurnal penyesuaian.'])}
+</div>
+<div style="margin-top:12px">${rCalk}</div>`);
+
+/* Analisis */
+add('Analisis','Analisis dan interpretasi',`
+<h2>Analisis dan interpretasi</h2>
+<div class="kpis">
+ <div class="kpi"><small>Margin laba bersih</small><b>${pct(margin)}</b><em>laba ÷ pendapatan</em></div>
+ <div class="kpi"><small>Beban terhadap pendapatan</small><b>${pct(bebanR)}</b><em>${rp(beban)} ÷ ${rp(pend)}</em></div>
+ <div class="kpi"><small>Kas terhadap utang bank</small><b>${dec(kasUtang)}×</b><em>${rp(N('kas'))} ÷ ${rp(liab)}</em></div>
+ <div class="kpi"><small>Utang terhadap aset</small><b>${pct(dar)}</b><em>${rp(liab)} ÷ ${rp(aset)}</em></div>
+ <div class="kpi"><small>Utang terhadap ekuitas</small><b>${dec(der)}×</b><em>${rp(liab)} ÷ ${rp(modalAkhir)}</em></div>
+ <div class="kpi"><small>Kas operasi terhadap laba</small><b>${pct(kasOpLaba)}</b><em>${rp(opNet)} ÷ ${rp(laba)}</em></div>
+</div>
+<div class="grid g2">
+<div class="card"><h4>Komposisi aset</h4>${asetKomp.map(a=>bar(a[0],a[1],aset,pct(a[1]/aset))).join('')}</div>
+<div class="card"><h4>Komposisi beban</h4>${bebK.map(k=>bar(A[k].nama.replace('Beban ',''),N(k),beban,pct(N(k)/beban))).join('')}</div>
+</div>
+<h3>Interpretasi</h3>
+<div class="grid">
+<div class="card"><h4>Profitabilitas</h4><p>Setiap Rp 1 pendapatan menghasilkan laba Rp ${dec(laba/pend)}. Beban hanya ${pct(bebanR)} dari pendapatan, dan gaji menjadi beban terbesar (${pct(gajiBeban,0)} dari total beban).</p></div>
+<div class="card"><h4>Likuiditas</h4><p>Kas Rp ${rp(N('kas'))} setara ${pct(N('kas')/aset,0)} dari total aset dan ${dec(kasUtang)} kali utang bank. Usaha mampu melunasi seluruh utang dari kas yang ada.</p></div>
+<div class="card"><h4>Struktur pendanaan</h4><p>Utang membiayai ${pct(dar,0)} aset dan ekuitas membiayai ${pct(modalAkhir/aset,0)}. Usaha lebih banyak dibiayai modal sendiri.</p></div>
+<div class="card"><h4>Kualitas laba</h4><p>Kas operasi Rp ${rp(opNet)} lebih kecil dari laba Rp ${rp(laba)} karena piutang Rp ${rp(N('piu'))} belum tertagih dan sewa dibayar dimuka Rp ${rp(N('sew'))} sudah dibayar di awal. Piutang itu menambah kas pada bulan berikutnya.</p></div>
+</div>
+<h3>Langkah lanjutan untuk usaha</h3>
+<div class="grid"><div class="card"><ul><li>Menagih piutang PT Karya Amanah Rp ${rp(N('piu'))} tepat waktu.</li><li>Mempertahankan rasio beban terhadap pendapatan.</li><li>Memakai kas berlebih untuk mempercepat pelunasan utang bank.</li></ul></div></div>`);
+
+/* 16 */
+add('Penutup','Kesimpulan',`
+<h2>Kesimpulan</h2>
+<div class="kpis">
+ <div class="kpi"><small>Pendapatan jasa</small><b>Rp ${rp(pend)}</b></div>
+ <div class="kpi"><small>Laba bersih</small><b>Rp ${rp(laba)}</b></div>
+ <div class="kpi"><small>Ekuitas akhir</small><b>Rp ${rp(modalAkhir)}</b></div>
+ <div class="kpi"><small>Total aset</small><b>Rp ${rp(aset)}</b></div>
+ <div class="kpi"><small>Kas akhir</small><b>Rp ${rp(kasAkhir)}</b></div>
+</div>
+<div class="grid">
+ <div class="card"><h4>Konsep</h4><ul><li>Laporan keuangan terdiri dari lima komponen yang saling terhubung.</li><li>Laba bersih menghubungkan laba rugi dengan perubahan ekuitas.</li><li>Modal akhir dan kas akhir menghubungkan laporan dengan posisi keuangan.</li></ul></div>
+ <div class="card"><h4>Penerapan</h4><ul><li>Laporan disusun berurutan dari transaksi sampai NSSP.</li><li>Total aset Rp ${rp(aset)} sama dengan liabilitas Rp ${rp(liab)} ditambah ekuitas Rp ${rp(modalAkhir)}.</li><li>Kas akhir pada arus kas sama dengan kas pada posisi keuangan.</li></ul></div>
+ <div class="card"><h4>Hasil analisis</h4><ul><li>Usaha Tuan Chandra menguntungkan dengan margin ${pct(margin)}.</li><li>Likuiditas kuat: kas ${dec(kasUtang)} kali utang bank.</li><li>Struktur pendanaan sehat: utang ${pct(dar,0)} dari aset.</li></ul></div>
+</div>`);
+
+/* ===================== RENDER DECK ===================== */
+const deck=document.getElementById('deck');
+deck.innerHTML=S.map((s,i)=>`<section class="slide pad ${s.cls||''}" id="slide-${i+1}" aria-label="Slide ${i+1}: ${s.title}"><div class="si">${s.sec&&!s.cls?`<p class="sec">${s.sec}</p>`:''}${s.html}</div></section>`).join('');
+const jump=document.getElementById('jump');
+jump.innerHTML=S.map((s,i)=>`<option value="${i}">${i+1}. ${s.title}</option>`).join('');
+deck.addEventListener('click',e=>{const b=e.target.closest('button.tb');if(!b)return;const g=b.dataset.g,i=b.dataset.i;
+  deck.querySelectorAll(`[data-g="${g}"]`).forEach(el=>el.classList.toggle('on',el.dataset.i===i))});
+
+let cur=0;
+const count=document.getElementById('count'),prog=document.getElementById('prog'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function ui(){count.textContent=(cur+1)+' / '+S.length;prog.style.width=((cur+1)/S.length*100)+'%';prev.disabled=cur===0;next.disabled=cur===S.length-1;jump.value=cur;
+  try{history.replaceState(null,'','#slide-'+(cur+1))}catch(e){}}
+function go(i,smooth){i=Math.max(0,Math.min(S.length-1,i));deck.style.scrollBehavior=smooth===false?'auto':'';deck.scrollTo({left:i*deck.clientWidth});cur=i;ui()}
+let tm;deck.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur){cur=i;ui()}},60)});
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+jump.onchange=()=>go(+jump.value);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(S.length-1)}});
+function fromHash(){const m=/^#slide-(\d+)$/.exec(location.hash);return m?+m[1]-1:0}
+window.addEventListener('hashchange',()=>{const i=fromHash();if(i!==cur)go(i)});
+window.addEventListener('resize',()=>go(cur,false));
+go(fromHash(),false);
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'};
+</script>
+
+</body></html>
